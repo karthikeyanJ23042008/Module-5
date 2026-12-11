@@ -31,6 +31,94 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
-## Sample Output
+```
+class Details:
+    def __init__(self):
+        self.name = ""
+        self.age = 0
 
+    def getName(self):
+        self.name = input("Enter Name: ")
+
+    def getAge(self):
+        self.age = int(input("Enter Age: "))
+
+
+class Employee(Details):
+    def __init__(self):
+        super().__init__()
+        self.employee_id = ""
+        self.department = ""
+
+    def getEmployeeDetails(self):
+        self.getName()
+        self.getAge()
+        self.employee_id = input("Enter Employee ID: ")
+        self.department = input("Enter Department: ")
+
+    def displayEmployeeDetails(self):
+        print("\n--- Employee Details ---")
+        print(f"Name: {self.name}")
+        print(f"Age: {self.age}")
+        print(f"Employee ID: {self.employee_id}")
+        print(f"Department: {self.department}")
+
+
+class Patient(Details):
+    def __init__(self):
+        super().__init__()
+        self.patient_id = ""
+        self.disease = ""
+
+    def getPatientDetails(self):
+        self.getName()
+        self.getAge()
+        self.patient_id = input("Enter Patient ID: ")
+        self.disease = input("Enter Disease: ")
+
+    def displayPatientDetails(self):
+        print("\n--- Patient Details ---")
+        print(f"Name: {self.name}")
+        print(f"Age: {self.age}")
+        print(f"Patient ID: {self.patient_id}")
+        print(f"Disease: {self.disease}")
+
+
+# Main execution
+print("Enter Employee Information:")
+emp = Employee()
+emp.getEmployeeDetails()
+
+print("\nEnter Patient Information:")
+pat = Patient()
+pat.getPatientDetails()
+
+emp.displayEmployeeDetails()
+pat.displayPatientDetails()
+```
+## Sample Output
+```
+Enter Employee Information:
+Enter Name: Karthikeyan
+Enter Age: 25
+Enter Employee ID: EMP101
+Enter Department: AI & DS
+
+Enter Patient Information:
+Enter Name: Arun
+Enter Age: 32
+Enter Patient ID: PAT202
+Enter Disease: Fever
+
+--- Employee Details ---
+Name: Karthikeyan
+Age: 25
+Employee ID: EMP101
+Department: AI & DS
+
+--- Patient Details ---
+Name: Arun
+Age: 32
+Patient ID: PAT202
+Disease: Fever
+```
